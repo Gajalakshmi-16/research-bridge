@@ -110,13 +110,15 @@ export default function PatientFavorites() {
     if (selectedResearchers.length > 0) {
       summary += "## Recommended Researchers\n\n"
       selectedResearchers.forEach(researcher => {
-        summary += `### ${researcher.name}\n`
-        summary += `- **Specialty:** ${researcher.specialty}\n`
-        summary += `- **Institution:** ${researcher.institution}\n`
-        summary += `- **Location:** ${researcher.location}\n`
-        summary += `- **Match Score:** ${researcher.match}%\n`
-        summary += `- **Publications:** ${researcher.publications}\n`
-        summary += `- **Expertise:** ${researcher.expertise.join(', ')}\n\n`
+        if (researcher) {
+          summary += `### ${researcher.name}\n`
+          summary += `- **Specialty:** ${researcher.specialty}\n`
+          summary += `- **Institution:** ${researcher.institution}\n`
+          summary += `- **Location:** ${researcher.location}\n`
+          summary += `- **Match Score:** ${researcher.match}%\n`
+          summary += `- **Publications:** ${researcher.publications}\n`
+          summary += `- **Expertise:** ${researcher.expertise.join(', ')}\n\n`
+        }
       })
     }
 
@@ -130,12 +132,14 @@ export default function PatientFavorites() {
     if (selectedTrials.length > 0) {
       summary += "## Clinical Trials of Interest\n\n"
       selectedTrials.forEach(trial => {
-        summary += `### ${trial.title}\n`
-        summary += `- **Phase:** ${trial.phase}\n`
-        summary += `- **Status:** ${trial.status}\n`
-        summary += `- **Location:** ${trial.location}\n`
-        summary += `- **Match Score:** ${trial.match}%\n`
-        summary += `- **Principal Investigator:** ${trial.principalInvestigator}\n\n`
+        if (trial) {
+          summary += `### ${trial.title}\n`
+          summary += `- **Phase:** ${trial.phase}\n`
+          summary += `- **Status:** ${trial.status}\n`
+          summary += `- **Location:** ${trial.location}\n`
+          summary += `- **Match Score:** ${trial.match}%\n`
+          summary += `- **Principal Investigator:** ${trial.principalInvestigator}\n\n`
+        }
       })
     }
 
@@ -149,12 +153,14 @@ export default function PatientFavorites() {
     if (selectedPublications.length > 0) {
       summary += "## Relevant Research Publications\n\n"
       selectedPublications.forEach(pub => {
-        summary += `### ${pub.title}\n`
-        summary += `- **Authors:** ${pub.authors}\n`
-        summary += `- **Journal:** ${pub.journal}\n`
-        summary += `- **Date:** ${pub.date}\n`
-        summary += `- **Citations:** ${pub.citations}\n`
-        summary += `- **Relevance:** ${pub.match}% match\n\n`
+        if (pub) {
+          summary += `### ${pub.title}\n`
+          summary += `- **Authors:** ${pub.authors}\n`
+          summary += `- **Journal:** ${pub.journal}\n`
+          summary += `- **Date:** ${pub.date}\n`
+          summary += `- **Citations:** ${pub.citations}\n`
+          summary += `- **Relevance:** ${pub.match}% match\n\n`
+        }
       })
     }
 
